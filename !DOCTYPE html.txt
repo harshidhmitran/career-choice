@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Life You Would Live</title>
+  <style>
+    body { font-family: Arial; background:#f2f6ff; padding:20px; }
+    .box { background:white; padding:20px; border-radius:10px; max-width:600px; margin:auto; }
+    h1 { text-align:center; color:#2b4eff; }
+    select, button { width:100%; padding:10px; margin:10px 0; }
+    #result { margin-top:20px; font-weight:bold; color:#333; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Life You Would Live</h1>
+  <p>Discover your ideal career path</p>
+
+  <label>Favorite Subject:</label>
+  <select id="subject">
+    <option>Math</option>
+    <option>Biology</option>
+    <option>Computer Science</option>
+    <option>Commerce</option>
+    <option>Arts</option>
+  </select>
+
+  <label>Main Interest:</label>
+  <select id="interest">
+    <option>Problem Solving</option>
+    <option>Helping People</option>
+    <option>Technology</option>
+    <option>Creativity</option>
+    <option>Business</option>
+  </select>
+
+  <label>Your Strength:</label>
+  <select id="strength">
+    <option>Logical Thinking</option>
+    <option>Communication</option>
+    <option>Observation</option>
+    <option>Creativity</option>
+  </select>
+
+  <button onclick="findCareer()">Find My Path</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function findCareer() {
+  let subject = document.getElementById("subject").value;
+  let interest = document.getElementById("interest").value;
+  let strength = document.getElementById("strength").value;
+
+  let output = "";
+
+  if (subject === "Computer Science" || interest === "Technology") {
+    output = "Suggested Field: Computer Science / AI / Data Science\nCollege Major: CS, AI, Software Engineering\nReason: You show interest in technology and logical systems.";
+  }
+  else if (subject === "Biology" && interest === "Helping People") {
+    output = "Suggested Field: Medical / Biotechnology\nCollege Major: MBBS, Biotech, Biomedical\nReason: You combine science with a desire to help people.";
+  }
+  else if (interest === "Creativity" || subject === "Arts") {
+    output = "Suggested Field: Design / Media / Architecture\nCollege Major: Design, Animation, Fine Arts\nReason: Your creative thinking fits innovative fields.";
+  }
+  else if (interest === "Business" || subject === "Commerce") {
+    output = "Suggested Field: Business / Management / Finance\nCollege Major: BBA, Economics, Finance\nReason: You have decision-making and business interest.";
+  }
+  else {
+    output = "Suggested Field: Engineering / Research\nCollege Major: Engineering branches, Applied Sciences\nReason: Your strengths suit analytical and technical work.";
+  }
+
+  document.getElementById("result").innerText = output;
+}
+</script>
+
+</body>
+</html>
